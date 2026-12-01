@@ -34,6 +34,8 @@ Nothing in the generated engine is edited by hand. Where the output depends on t
 strtod, sscanf, the order of a hash table's nodes, introsort's swaps), the runtime reproduces glibc and libstdc++
 exactly; the checks in `tests/` compare it with them case by case.
 
+The math functions are glibc's own, not translations. Every math call in the generated engine goes through a `cpp_math_*` function in `f90/runtime/cpp_rt_c.f90`, which calls the C function of the same name (`pow`, `exp`, `log`, `sin`, `atan2` and the rest) through a `bind(C)` interface, and `f90/build.sh` links with `-lm`. So the port uses the same glibc math as the C++ engine it is gated against.
+
 ## Build and run
 
 Needs gfortran 13 and the Boehm garbage collector library (Ubuntu package `libgc1`). Build: `f90/build.sh`. Then run a model the way the C++ command line runs it:
